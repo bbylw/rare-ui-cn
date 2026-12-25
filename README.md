@@ -2,6 +2,11 @@
   <a href="https://rareui.com">
     <img src="https://raw.githubusercontent.com/swamimalode07/rare-ui/main/public/assets/repoassets/repoimg.png" alt="Rare UI" width="100%" />
   </a>
+  <br />
+  <br />
+  <a href="https://vercel.com/open-source-program">
+    <img alt="Vercel OSS Program" src="https://vercel.com/oss/program-badge-2026.svg" />
+  </a>
 </div>
 
 <div align="center">
@@ -27,16 +32,6 @@ Rare UI 是一个基于 Next.js、Tailwind CSS 和 TypeScript 构建的 shadcn �
 <table align="center">
 <tr>
 <td align="center" width="340">
-  <a href="https://runable.com/?utm_source=rareui&utm_medium=referral&utm_campaign=readme">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/swamimalode07/rare-ui/main/public/logos/runablewhite.png" />
-      <img src="https://raw.githubusercontent.com/swamimalode07/rare-ui/main/public/logos/runabledark.png" alt="Runable" width="240" />
-    </picture>
-  </a>
-  <br />
-  <sub>钻石赞助商</sub>
-</td>
-<td align="center" width="340">
   <a href="https://privatealps.net/?utm_source=rareui&utm_medium=referral&utm_campaign=readme">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/swamimalode07/rare-ui/main/public/logos/privatealpswhite.png" />
@@ -45,6 +40,25 @@ Rare UI 是一个基于 Next.js、Tailwind CSS 和 TypeScript 构建的 shadcn �
   </a>
   <br />
   <sub>钻石赞助商</sub>
+</td>
+</tr>
+</table>
+
+### 平台赞助商
+
+<div align="center"><sub>通过各自的开源计划支持 Rare UI 的产品。</sub></div>
+
+<table align="center">
+<tr>
+<td align="center" width="340">
+  <a href="https://www.databuddy.cc/?utm_source=rareui&utm_medium=referral&utm_campaign=readme">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/swamimalode07/rare-ui/main/public/logos/databuddywhite.svg" />
+      <img src="https://raw.githubusercontent.com/swamimalode07/rare-ui/main/public/logos/databuddydark.svg" alt="Databuddy" width="180" />
+    </picture>
+  </a>
+  <br />
+  <sub>分析赞助商</sub>
 </td>
 </tr>
 </table>
@@ -67,6 +81,33 @@ npx shadcn@latest add swamimalode07/rare-ui/fluid-orb
 
 在 [rareui.com/components](https://rareui.com/components) 浏览每一个组件，包含实时预览与属性说明。
 
+## MCP（Claude Code、Cursor、Codex）
+
+在项目的 `components.json` 里加上：
+
+```json
+{
+  "registries": {
+    "@rare-ui": "https://raw.githubusercontent.com/swamimalode07/rare-ui/main/public/r/{name}.json"
+  }
+}
+```
+
+然后：
+
+```bash
+npx shadcn@latest mcp init --client claude
+# 或者：--client cursor | vscode
+```
+
+对 Agent 说：`add @rare-ui/fluid-orb`
+
+也可以直接说：`Add the fluid orb from Rare UI`
+
+不要只说 `add fluid-orb`，那会在默认的 shadcn 注册表里找。
+
+完整步骤见 [rareui.com/mcp](https://rareui.com/mcp)。
+
 ## 本地运行
 
 ```bash
@@ -86,7 +127,7 @@ npm run dev
 
 采用 MIT 许可证，附带 [Commons Clause 和署名要求](https://github.com/swamimalode07/rare-ui/blob/main/LICENSE)。你可以在自己构建的任何项目中使用、修改和发布这些组件，无论是个人还是商业用途，包括闭源项目。
 
-必须保留署名。任何使用了 Rare UI 组件的项目，都必须以可见链接指向 [rareui.com]（https://rareui.com) 的方式为 Rare UI 署名，放在页脚、关于页、致谢界面或 README 中，并保留所复制源码中的署名与版权声明。
+必须保留署名。任何使用了 Rare UI 组件的项目，都必须以可见链接指向 [rareui.com](https://rareui.com) 的方式为 Rare UI 署名，放在页脚、关于页、致谢界面或 README 中，并保留所复制源码中的署名与版权声明。
 
 你不得单独、打包或移植到其他框架后，出售、再许可或重新分发组件本身。
 
