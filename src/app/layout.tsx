@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
+import { COMPONENTS } from "@/lib/rare-registry";
 import { SITE_URL } from "@/lib/site";
 
 import "./globals.css";
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rare UI — 稀有、开箱即用的 shadcn 组件注册表",
     description:
-      "22 个稀有组件与动画，一条命令安装进你的项目。代码归你所有，没有需要依赖的包。",
+      `${COMPONENTS.length} 个稀有组件与动画，一条命令安装进你的项目。代码归你所有，没有需要依赖的包。`,
     type: "website",
     locale: "zh_CN",
     url: SITE_URL,

@@ -12,6 +12,7 @@ const LINKS: { title: string; items: FooterLink[] }[] = [
     items: [
       { label: "组件总览", href: "/components" },
       { label: "快速开始", href: "/#quickstart" },
+      { label: "MCP", href: "/#mcp" },
       { label: "本地运行", href: "/#local" },
       { label: "常见问题", href: "/#faq" },
     ],
@@ -48,7 +49,7 @@ export function SiteFooter() {
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
             一个收录稀有、开箱即用组件与动画的 shadcn
-            注册表。本站为 Rare UI 的中文展示站，用于演示各组件的实际表现。
+            注册表。这里的每一个预览都在页面上真实运行，可以直接交互。
           </p>
           <p className="text-xs leading-relaxed text-muted-foreground">
             组件由{" "}

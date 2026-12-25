@@ -54,14 +54,18 @@ export function Gallery() {
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        <GooeyNav
-          items={FILTER_ITEMS}
-          value={filterIndex}
-          onChange={setFilterIndex}
-          size="sm"
-          activeColor="#fc4c01"
-          activeLabelColor="#ffffff"
-        />
+        {/* On narrow screens the filters scroll sideways instead of being clipped. */}
+        <div className="-mx-1 min-w-0 overflow-x-auto px-1 pb-1">
+          <GooeyNav
+            items={FILTER_ITEMS}
+            value={filterIndex}
+            onChange={setFilterIndex}
+            size="sm"
+            activeColor="#fc4c01"
+            activeLabelColor="#ffffff"
+            className="w-max"
+          />
+        </div>
 
         <label className="flex items-center gap-2 rounded-xl border border-border bg-card/50 px-3 py-2.5 lg:w-72">
           <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />

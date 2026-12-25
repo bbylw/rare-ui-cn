@@ -42,6 +42,7 @@ const SECTIONS = [
   { id: "showcase", label: "精选组件" },
   { id: "categories", label: "分类浏览" },
   { id: "quickstart", label: "快速开始" },
+  { id: "mcp", label: "MCP" },
   { id: "theme", label: "主题定制" },
   { id: "license", label: "许可" },
 ];
@@ -80,6 +81,16 @@ const CAPABILITIES = [
 ] as const;
 
 const SHOWCASE_LAYOUT: { slug: string; blurb: string; span: string }[] = [
+  {
+    slug: "glow-orb",
+    blurb: "白色语音球体配一层温暖辉光，待机、聆听、思考、说话之间平滑过渡。",
+    span: "lg:col-span-5",
+  },
+  {
+    slug: "prompt-box",
+    blurb: "按住发送键的时间决定思考强度，输入框也能有手感的层次。",
+    span: "lg:col-span-7",
+  },
   {
     slug: "matrix-orb",
     blurb: "idle / listening / thinking 三态之间平滑过渡，适合做语音入口。",
@@ -120,6 +131,16 @@ const SHOWCASE_LAYOUT: { slug: string; blurb: string; span: string }[] = [
     blurb: "传代码和一个 hex，整套语法配色由这一条色推导出来。",
     span: "lg:col-span-5",
   },
+  {
+    slug: "orbit-list",
+    blurb: "列表绕在一只旋钮上，指针把落定的那一项推到面前。",
+    span: "lg:col-span-7",
+  },
+  {
+    slug: "waitlist-envelope",
+    blurb: "邮箱输入框背后藏着一只信封，加入之后会滑出一张卡片。",
+    span: "lg:col-span-5",
+  },
 ];
 
 const QUICKSTART_CODE = `# 1. 用 shadcn CLI 安装任意组件
@@ -140,6 +161,12 @@ npm run dev
 # 组件位于 components/ui
 # 修改组件或 registry.json 后，用下面的命令重建注册表输出
 npm run registry:build`;
+
+const MCP_CODE = `{
+  "registries": {
+    "@rare-ui": "https://raw.githubusercontent.com/swamimalode07/rare-ui/main/public/r/{name}.json"
+  }
+}`;
 
 const LICENSE_POINTS = [
   {
@@ -162,16 +189,16 @@ const LICENSE_POINTS = [
 
 const SPONSORS = [
   {
-    name: "Runable",
-    tier: "钻石赞助商",
-    href: "https://runable.com/?utm_source=rareui&utm_medium=referral&utm_campaign=readme",
-    note: "让 Rare UI 保持免费。",
-  },
-  {
     name: "PrivateAlps",
     tier: "钻石赞助商",
     href: "https://privatealps.net/?utm_source=rareui&utm_medium=referral&utm_campaign=readme",
     note: "让 Rare UI 保持免费。",
+  },
+  {
+    name: "Databuddy",
+    tier: "分析赞助商",
+    href: "https://www.databuddy.cc/?utm_source=rareui&utm_medium=referral&utm_campaign=readme",
+    note: "以开源计划支持 Rare UI。",
   },
 ];
 
@@ -189,8 +216,8 @@ const FAQ = [
     a: "可以。组件是标准的 React + TypeScript，样式来自 Tailwind CSS。shadcn 本身支持多种框架模板，只是本示范站用 Next.js App Router 搭建。",
   },
   {
-    q: "支持深色模式和中文吗？",
-    a: "支持。所有组件都基于 CSS 变量主题，跟随 .dark 类切换；中文文案、字体栈和排版都不需要额外配置。",
+    q: "支持深色模式吗？",
+    a: "支持。所有组件都基于 CSS 变量主题，跟随 .dark 类切换，自定义字体栈与排版也不需要额外配置。",
   },
   {
     q: "动效会影响性能或无障碍吗？",
@@ -397,7 +424,7 @@ export default function Home() {
                 defaultTasks={[
                   { id: "1", label: "接入 shadcn 注册表" },
                   { id: "2", label: "把强调色换成品牌色" },
-                  { id: "3", label: "替换成中文文案" },
+                  { id: "3", label: "换成自己的文案" },
                   { id: "4", label: "发布上线", done: true },
                 ]}
               />
@@ -551,6 +578,61 @@ export default function Home() {
               language="bash"
               accent="#fc4c01"
               filename="终端"
+              showLineNumbers
+            />
+          </div>
+        </section>
+
+        {/* ───────────── MCP ───────────── */}
+        <section id="mcp" className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <p className="text-xs font-medium tracking-widest text-[#fc4c01] uppercase">
+                MCP
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+                让 Agent 帮你把组件装进来
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                在 components.json 里登记一次注册表，MCP 客户端就能直接按名字取组件，
+                不用再手抄安装命令。
+              </p>
+
+              <ol className="mt-8 space-y-5">
+                {[
+                  {
+                    title: "登记注册表",
+                    body: "把右侧这段写进项目的 components.json，@rare-ui 就是之后引用组件的前缀。",
+                  },
+                  {
+                    title: "初始化 MCP",
+                    body: "运行 npx shadcn@latest mcp init --client claude，也可以换成 cursor 或 vscode。",
+                  },
+                  {
+                    title: "指名安装",
+                    body: "在对话里说 add @rare-ui/fluid-orb。只写 fluid-orb 会去默认注册表里找，所以前缀别省。",
+                  },
+                ].map((step, index) => (
+                  <li key={step.title} className="flex gap-4">
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full border border-[#fc4c01]/50 text-[11px] font-medium text-[#fc4c01]">
+                      {index + 1}
+                    </span>
+                    <div>
+                      <p className="text-sm font-medium">{step.title}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                        {step.body}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <CodeBlock
+              code={MCP_CODE}
+              language="json"
+              accent="#fc4c01"
+              filename="components.json"
               showLineNumbers
             />
           </div>

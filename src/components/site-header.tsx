@@ -26,6 +26,7 @@ const NAV_ITEMS: GooeyNavItem[] = [
   { label: "总览", href: "/" },
   { label: "组件", href: "/components/" },
   { label: "快速开始", href: "/#quickstart" },
+  { label: "MCP", href: "/#mcp" },
   { label: "许可", href: "/#license" },
 ];
 

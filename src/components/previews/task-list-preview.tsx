@@ -10,7 +10,7 @@ export default function TaskListPreview() {
       defaultTasks={[
         { id: "a", label: "接入 shadcn 注册表" },
         { id: "b", label: "替换品牌强调色" },
-        { id: "c", label: "补齐中文文案" },
+        { id: "c", label: "补齐页面文案" },
         { id: "d", label: "发布到生产环境", done: true },
       ]}
     />
